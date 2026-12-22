@@ -64,7 +64,7 @@ export const campIdentify = () =>
               emailVerified: false,
               role: "attendee",
               enrollmentId: enrollment.id,
-            })
+            }, { method: "camp-identify" })
           } else if (user.name !== enrollment.name) {
             // 工作人員在後台改過名冊上的名字，讓帳號跟上
             user = await internal.updateUser(user.id, { name: enrollment.name })
